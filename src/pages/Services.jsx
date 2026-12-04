@@ -33,8 +33,8 @@ export default function Services() {
           {SERVICES.map((s, i) => (
             <Reveal key={s.slug} amount={0.15}>
               <Link to={`/services/${s.slug}`} className="glass group grid items-stretch gap-2 overflow-hidden p-2 transition-colors duration-500 hover:border-white/30 lg:grid-cols-[.9fr_1.1fr]">
-                <Media src={s.image} alt={s.title} width={1000} className={`aspect-[16/10] rounded-[22px] lg:aspect-auto lg:min-h-[340px] ${i % 2 ? 'lg:order-2' : ''}`} imgClassName="transition-transform duration-[1.4s] ease-expo group-hover:scale-105" />
-                <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
+                <Media src={s.image} alt={s.title} width={1000} className={`aspect-[16/10] rounded-[22px] lg:aspect-auto lg:min-h-[320px] lg:[&_img]:absolute lg:[&_img]:inset-0 ${i % 2 ? 'lg:order-2' : ''}`} imgClassName="transition-transform duration-[1.4s] ease-expo group-hover:scale-105" />
+                <div className="flex flex-col justify-center gap-7 p-6 md:p-10">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-3 font-mono text-[12px] text-white/45"><span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-night"><Icon name={s.icon} className="h-4 w-4" /></span>{s.n} / 08</span>
