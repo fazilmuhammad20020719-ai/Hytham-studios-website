@@ -36,7 +36,7 @@ export default function Header() {
         <div className={`transition-[background-color,border-color] duration-500 ${scrolled && !open ? 'border-b border-white/10 bg-ink/70 backdrop-blur-xl' : 'border-b border-transparent'}`}>
           <div className="container-x flex h-[72px] items-center justify-between gap-6">
             <Link to="/" aria-label="Hytham Studios, home" className="relative z-[60] shrink-0">
-              <Logo className="w-[124px] md:w-[138px]" />
+              <Logo className="w-[104px] md:w-[116px]" />
             </Link>
 
             <nav aria-label="Main" className={`glass-soft hidden items-center gap-1 rounded-pill p-1 transition-opacity duration-500 lg:flex ${open ? "pointer-events-none opacity-0" : ""}`}>
