@@ -139,8 +139,8 @@ function ReelCarousel() {
             <div className="glass overflow-hidden !rounded-[22px] p-1.5">
               <Media src={r.src} video={r.video} alt={r.label} width={600} sizes="300px" eager={i < 5} className="aspect-[3/4] rounded-[17px]">
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
-                  <span className="rounded-pill bg-ink/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[.12em] text-white/80">{r.label}</span>
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-ink"><Icon name="play" className="ml-0.5 h-3 w-3" /></span>
+                  <span className="rounded-pill bg-night/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[.12em] text-snow/80">{r.label}</span>
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-snow/90 text-night"><Icon name="play" className="ml-0.5 h-3 w-3" /></span>
                 </div>
               </Media>
             </div>

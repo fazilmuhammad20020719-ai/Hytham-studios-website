@@ -40,16 +40,16 @@ export function ProjectCard({ w, i = 0, className = '', tall = false }) {
           className={`rounded-card ${tall ? 'aspect-[4/3] md:aspect-auto md:h-full md:min-h-[420px]' : 'aspect-[4/3]'} ${className.includes('col-span-4') ? 'md:aspect-[16/9]' : ''}`}
           imgClassName="transition-transform duration-[1.4s] ease-expo group-hover:scale-[1.06]"
         >
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10" />
-          <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-6">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-night/10" />
+          <div className="absolute inset-0 flex flex-col justify-between p-5 text-snow md:p-6">
             <div className="flex items-center justify-between">
-              <span className="rounded-pill bg-ink/55 px-3 py-1 font-mono text-[11px] uppercase tracking-[.12em] text-white/85 backdrop-blur-md">{w.category}</span>
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-all duration-500 ease-expo group-hover:rotate-45 group-hover:bg-lime">
+              <span className="rounded-pill bg-night/55 px-3 py-1 font-mono text-[11px] uppercase tracking-[.12em] text-snow/85 backdrop-blur-md">{w.category}</span>
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-snow text-night transition-all duration-500 ease-expo group-hover:rotate-45 group-hover:bg-lime">
                 <Icon name="arrowUpRight" className="h-4 w-4" />
               </span>
             </div>
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[.12em] text-white/60">{w.client}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[.12em] text-snow/70">{w.client}</p>
               <h3 className="mt-2 max-w-md font-display text-[26px] leading-[1.1] md:text-[32px]">{w.title}</h3>
             </div>
           </div>

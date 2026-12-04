@@ -29,7 +29,7 @@ export default function Work() {
                   role="tab"
                   aria-selected={filter === f}
                   onClick={() => setFilter(f)}
-                  className={`relative rounded-pill px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${filter === f ? 'bg-lime text-ink' : 'text-white/65 hover:text-white'}`}
+                  className={`relative rounded-pill px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${filter === f ? 'bg-lime text-night' : 'text-white/65 hover:text-white'}`}
                 >
                   <span className="relative">{f}</span>
                 </button>

@@ -85,7 +85,7 @@ export default function Project() {
               <p className="mt-5 font-display text-[36px] leading-[1.05] md:text-[56px]">{next.title}</p>
               <span className="mt-8 inline-flex items-center gap-3 font-medium">
                 View project
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-lime text-ink transition-transform duration-500 ease-expo group-hover:translate-x-2"><Icon name="arrow" className="h-4 w-4" /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-lime text-night transition-transform duration-500 ease-expo group-hover:translate-x-2"><Icon name="arrow" className="h-4 w-4" /></span>
               </span>
             </div>
             <Media src={next.cover} alt="" width={1000} className="aspect-[16/10] rounded-[22px]" imgClassName="transition-transform duration-[1.4s] ease-expo group-hover:scale-105" />

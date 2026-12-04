@@ -12,7 +12,7 @@ const S = strip(symbol);
 export default function Logo({ variant = 'horizontal', className = 'w-36', tone = 'white' }) {
   return (
     <span
-      className={`block ${tone === 'black' ? 'text-ink' : 'text-white'} ${className}`}
+      className={`block ${tone === 'black' ? 'text-night' : 'text-white'} ${className}`}
       dangerouslySetInnerHTML={{ __html: variant === 'symbol' ? S : H }}
     />
   );

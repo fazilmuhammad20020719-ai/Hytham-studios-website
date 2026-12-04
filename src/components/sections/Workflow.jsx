@@ -25,7 +25,7 @@ export default function Workflow({ initial = 'Creative' }) {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`relative rounded-pill px-4 py-2.5 text-[14px] font-medium transition-colors sm:px-6 ${tab === t ? 'bg-lime text-ink' : 'text-white/65 hover:text-white'}`}
+              className={`relative rounded-pill px-4 py-2.5 text-[14px] font-medium transition-colors sm:px-6 ${tab === t ? 'bg-lime text-night' : 'text-white/65 hover:text-white'}`}
             >
               <span className="relative">{t}</span>
             </button>

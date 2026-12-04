@@ -14,6 +14,15 @@
     <meta property="og:description" content="One creative marketing partner for brand, video, marketing, web and software." />
     <meta property="og:image" content="/icon-512.png" />
     <link rel="preconnect" href="https://images.unsplash.com" />
+    <script>
+      // Apply the saved theme before first paint (no flash). Dark is the default.
+      try {
+        if (localStorage.getItem('hs-theme') === 'light') {
+          document.documentElement.classList.add('light');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FFFFFF');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-ink text-white">
     <div id="root"></div>

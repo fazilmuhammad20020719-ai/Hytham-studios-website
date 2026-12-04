@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Logo from '../ui/Logo';
 import Button from '../ui/Button';
 import MenuOverlay from './MenuOverlay';
+import ThemeToggle from '../ui/ThemeToggle';
 import { NAV, bookingHref } from '../../data/site';
 
 export default function Header() {
@@ -52,7 +53,8 @@ export default function Header() {
               ))}
             </nav>
 
-            <div className="relative z-[60] flex items-center gap-3">
+            <div className="relative z-[60] flex items-center gap-2 sm:gap-3">
+              <ThemeToggle />
               <Button to={bookingHref()} className="!hidden !px-5 !py-2.5 !text-[14px] md:!inline-flex">Book a call</Button>
               <button
                 type="button"

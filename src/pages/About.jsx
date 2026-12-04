@@ -104,7 +104,7 @@ export default function About() {
             {SERVICES.map((s, i) => (
               <motion.div key={s.slug} variants={fadeUp} custom={i % 4}>
                 <Link to={`/services/${s.slug}`} className="glass-soft group flex h-full items-center gap-4 p-5 transition-all duration-500 hover:border-lime/50 hover:bg-white/[.06]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-panel bg-white/[.06] text-lime transition-colors group-hover:bg-lime group-hover:text-ink"><Icon name={s.icon} className="h-5 w-5" /></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-panel bg-white/[.06] text-lime transition-colors group-hover:bg-lime group-hover:text-night"><Icon name={s.icon} className="h-5 w-5" /></span>
                   <span className="text-[15px] font-medium leading-snug">{s.title}</span>
                 </Link>
               </motion.div>

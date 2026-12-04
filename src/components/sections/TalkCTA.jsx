@@ -15,7 +15,7 @@ export default function TalkCTA() {
           <p className="lead mx-auto mt-6 max-w-xl">Send us a WhatsApp message with your idea and goals. A real person replies, usually within the hour.</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-col items-center gap-4">
-          <SmartLink href={whatsappHref()} className="group relative inline-flex items-center gap-3 rounded-pill bg-lime py-3 pl-3 pr-7 text-[16px] font-semibold text-ink transition-transform duration-500 ease-expo hover:-translate-y-1">
+          <SmartLink href={whatsappHref()} className="group relative inline-flex items-center gap-3 rounded-pill bg-lime py-3 pl-3 pr-7 text-[16px] font-semibold text-night transition-transform duration-500 ease-expo hover:-translate-y-1">
             <span className="relative grid h-11 w-11 place-items-center rounded-full bg-ink text-lime">
               <span className="absolute inset-0 animate-pulseRing rounded-full bg-lime/60" />
               <Icon name="whatsapp" className="relative h-5 w-5" />

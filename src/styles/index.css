@@ -11,12 +11,52 @@
    Hytham Studios · global styles
    60% Midnight Black · 30% Pure White · 10% Lime #C6F432
 ------------------------------------------------------------------ */
+/*
+ * Theme colours as RGB channels (Tailwind reads them with alpha).
+ * Dark is the default brand theme; html.light switches to the light theme.
+ * Light: 60% white/paper, 30% Midnight Black, 10% lime (lime as a fill only,
+ * never as text on white, per the brand bible).
+ */
 :root {
+  --c-bg: 11 11 12;     /* Midnight Black */
+  --c-bg-2: 18 18 20;
+  --c-bg-3: 26 26 29;
+  --c-bg-4: 36 36 39;
+  --c-fg: 255 255 255;  /* Pure White */
+  --glass-fill: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025)), rgba(18,18,20,.55);
+  --glass-soft-fill: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  --glass-highlight: rgba(255,255,255,.22);
+  --glass-shadow: 0 24px 60px rgba(0,0,0,.45);
+  --grid-line: rgba(255,255,255,.04);
+  --beam-strength: 1;
+  --grain-opacity: .045;
+  color-scheme: dark;
   --lime: #c6f432;
   --ink: #0b0b0c;
   --ease-expo: cubic-bezier(.19, 1, .22, 1);
   --ease-out: cubic-bezier(.33, 1, .68, 1);
   --header-h: 72px;
+}
+
+html.light {
+  --c-bg: 255 255 255;
+  --c-bg-2: 244 244 241;  /* Paper */
+  --c-bg-3: 236 236 232;
+  --c-bg-4: 226 226 221;
+  --c-fg: 11 11 12;
+  --glass-fill: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.7)), rgba(244,244,241,.6);
+  --glass-soft-fill: linear-gradient(135deg, rgba(11,11,12,.035), rgba(11,11,12,.01));
+  --glass-highlight: rgba(255,255,255,1);
+  --glass-shadow: 0 24px 60px rgba(11,11,12,.08), 0 2px 6px rgba(11,11,12,.04);
+  --grid-line: rgba(11,11,12,.05);
+  --beam-strength: .8;
+  --grain-opacity: .03;
+  color-scheme: light;
+}
+
+/* Smooth colour change when the theme is toggled */
+html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+  transition: background-color .5s var(--ease-out), border-color .5s var(--ease-out), color .5s var(--ease-out), fill .5s, stroke .5s !important;
 }
 
 @layer base {
@@ -52,21 +92,21 @@
   /* Glass card: blur, 1px white 16% border, inset top highlight */
   .glass {
     @apply relative rounded-card border border-white/[.16];
-    background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025)), rgba(18,18,20,.55);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px rgba(0,0,0,.45);
+    background: var(--glass-fill);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
   }
   /* Opt-in frosted blur, only where something moves behind the glass (costly to paint). */
   .glass-blur { backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
   .glass-soft {
     @apply relative rounded-panel border border-white/10;
-    background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+    background: var(--glass-soft-fill);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
   /* Buttons */
   .btn { @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-pill px-6 py-3.5 text-[15px] font-semibold transition-all duration-500 ease-expo; }
-  .btn-lime { @apply btn bg-lime text-ink hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_rgba(198,244,50,.6)]; }
-  .btn-white { @apply btn bg-white text-ink hover:-translate-y-0.5 hover:bg-lime; }
+  .btn-lime { @apply btn bg-lime text-night hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_rgba(198,244,50,.6)]; }
+  .btn-white { @apply btn bg-white text-ink hover:-translate-y-0.5 hover:bg-lime hover:text-night; }
   .btn-ghost { @apply btn border border-white/20 bg-white/[.03] text-white hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[.08]; }
 
   /* Link with an underline that grows from the left */
@@ -82,7 +122,7 @@
   .mask-fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .mask-fade-b { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
   .grid-lines {
-    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -99,13 +139,13 @@
   -webkit-mask: linear-gradient(transparent 20%, #000); mask: linear-gradient(transparent 20%, #000);
   animation: beam 6s ease-in-out infinite;
 }
-@keyframes beam { 0%,100% { opacity: .75 } 50% { opacity: 1 } }
+@keyframes beam { 0%,100% { opacity: calc(.75 * var(--beam-strength)) } 50% { opacity: var(--beam-strength) } }
 
 .orb { position: absolute; border-radius: 9999px; background: radial-gradient(closest-side, rgba(198,244,50,.55), rgba(198,244,50,.18) 45%, transparent); opacity: .35; pointer-events: none; }
 
 /* Grain overlay for a filmic finish */
 .grain::after {
-  content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045; background-repeat: repeat;
+  content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: var(--grain-opacity); background-repeat: repeat;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -137,3 +177,15 @@
   .input:hover { @apply border-white/30; }
   .input:focus { @apply border-lime bg-white/[.05] outline-none; }
 }
+
+/* ---------- Light theme details ---------- */
+/* Lime is never text on white: the accent word becomes black on a lime marker. */
+html.light .text-lime { color: rgb(var(--c-fg)); }
+html.light em.text-lime {
+  background-image: linear-gradient(transparent 58%, rgba(198,244,50,.95) 58%, rgba(198,244,50,.95) 90%, transparent 90%);
+  padding: 0 .06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html.light .chip { background-color: rgba(11,11,12,.03); }
+html.light .orb { opacity: .25; }
+html.light select.input { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%230B0B0C" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') !important; }

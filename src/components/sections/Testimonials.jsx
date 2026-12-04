@@ -22,7 +22,7 @@ export default function Testimonials() {
           <SectionHead align="left" eyebrow="Client words" title="What clients say about *working* with us" lead="Need more proof? We will happily connect you with the people we have worked with." />
           <div className="flex gap-3">
             {[-1, 1].map((d) => (
-              <button key={d} type="button" onClick={() => nudge(d)} aria-label={d < 0 ? 'Previous' : 'Next'} className="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition-all duration-500 ease-expo hover:border-lime hover:bg-lime hover:text-ink">
+              <button key={d} type="button" onClick={() => nudge(d)} aria-label={d < 0 ? 'Previous' : 'Next'} className="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition-all duration-500 ease-expo hover:border-lime hover:bg-lime hover:text-night">
                 <Icon name="arrow" className={`h-4 w-4 ${d < 0 ? 'rotate-180' : ''}`} />
               </button>
             ))}

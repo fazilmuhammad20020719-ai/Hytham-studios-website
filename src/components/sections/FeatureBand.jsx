@@ -33,7 +33,7 @@ export default function FeatureBand({
             <ul className="mt-8 space-y-3">
               {points.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-[15px] text-white/80">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-ink"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-night"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>
                   {p}
                 </li>
               ))}

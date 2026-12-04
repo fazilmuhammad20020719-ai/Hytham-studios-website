@@ -12,5 +12,5 @@ export default function AnimatedLogo({ className = 'w-72', play = true, tone = '
   // Unique clip-path ids so several logos can live on one page.
   const html = raw.replace(/al2([ab])/g, `al${uid}$1`).replace('class="anim-logo"', `class="anim-logo${play ? ' play' : ''}" style="width:100%;height:auto;display:block"`);
   useEffect(() => { if (play) setKey((k) => k + 1); }, [play]);
-  return <span key={key} className={`block ${tone === 'black' ? 'text-ink' : 'text-white'} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span key={key} className={`block ${tone === 'black' ? 'text-night' : 'text-white'} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

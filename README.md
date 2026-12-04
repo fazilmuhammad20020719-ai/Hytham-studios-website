@@ -5,6 +5,8 @@ React 18 + Vite 5 + Tailwind CSS 3 + React Router 6 + Framer Motion, with Lenis 
 
 Brand: dark theme (60% Midnight Black `#0B0B0C`, 30% white, 10% Lime `#C6F432`), Instrument Serif headlines with one italic lime word, Inter for UI, JetBrains Mono for labels. The logo is only ever black or white.
 
+**Light mode:** the sun/moon switch in the header toggles it; the choice is saved in `localStorage` (`hs-theme`) and applied before first paint. Theme colours are CSS variables in `src/styles/index.css` (`:root` = dark, `html.light` = light). In light mode lime is a fill only (buttons, a marker highlight behind the accent word), never text on white. Use `night`/`snow` for colours that must stay fixed (text on lime, labels on photos).
+
 ## Run it
 
 ```bash

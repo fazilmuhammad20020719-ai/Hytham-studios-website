@@ -22,7 +22,7 @@ export default function Accordion({ items, defaultOpen = 0 }) {
                 <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, '0')}</span>
                 <span className={`text-[17px] font-medium transition-colors duration-300 md:text-xl ${isOpen ? 'text-white' : 'text-white/80 group-hover:text-white'}`}>{q}</span>
               </span>
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-expo ${isOpen ? 'rotate-45 border-lime bg-lime text-ink' : 'border-white/20 text-white group-hover:border-white/50'}`}>
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-expo ${isOpen ? 'rotate-45 border-lime bg-lime text-night' : 'border-white/20 text-white group-hover:border-white/50'}`}>
                 <Icon name="plus" className="h-4 w-4" />
               </span>
             </button>

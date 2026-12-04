@@ -64,7 +64,7 @@ export default function Contact() {
             <AnimatePresence mode="wait">
               {status === 'sent' ? (
                 <motion.div key="sent" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="py-16 text-center">
-                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-ink"><Icon name="check" className="h-7 w-7" strokeWidth={3} /></span>
+                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-night"><Icon name="check" className="h-7 w-7" strokeWidth={3} /></span>
                   <h2 className="h2 mt-8">Thank <em className="text-lime">you.</em></h2>
                   <p className="lead mx-auto mt-4 max-w-md">{ENDPOINT ? 'Your brief is with us. We will reply within one working day.' : 'Your email app should open with the brief filled in. Just press send, and we will reply within one working day.'}</p>
                   <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-8">Send another brief</button>
@@ -87,7 +87,7 @@ export default function Contact() {
                       {SERVICES.map((s) => {
                         const on = picked.includes(s.short);
                         return (
-                          <button key={s.slug} type="button" aria-pressed={on} onClick={() => toggle(s.short)} className={`rounded-pill border px-4 py-2 text-[13.5px] transition-all duration-300 ${on ? 'border-lime bg-lime text-ink' : 'border-white/15 text-white/70 hover:border-white/40 hover:text-white'}`}>
+                          <button key={s.slug} type="button" aria-pressed={on} onClick={() => toggle(s.short)} className={`rounded-pill border px-4 py-2 text-[13.5px] transition-all duration-300 ${on ? 'border-lime bg-lime text-night' : 'border-white/15 text-white/70 hover:border-white/40 hover:text-white'}`}>
                             {s.short}
                           </button>
                         );
@@ -156,7 +156,7 @@ function ContactCard({ icon, title, text, href, cta, highlight }) {
   return (
     <Reveal>
       <SmartLink href={href} className={`glass group flex items-start gap-5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 ${highlight ? '!border-lime/40' : ''}`}>
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-panel ${highlight ? 'bg-lime text-ink' : 'bg-white/[.06] text-lime'}`}><Icon name={icon} className="h-5 w-5" /></span>
+        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-panel ${highlight ? 'bg-lime text-night' : 'bg-white/[.06] text-lime'}`}><Icon name={icon} className="h-5 w-5" /></span>
         <span className="flex-1">
           <span className="block text-[17px] font-semibold">{title}</span>
           <span className="mt-1 block break-all font-mono text-[13px] text-white/55">{text}</span>

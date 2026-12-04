@@ -7,7 +7,18 @@ export default {
     extend: {
       colors: {
         lime: { DEFAULT: '#C6F432', deep: '#9BCB14', soft: '#E4FF8C' },
-        ink: { DEFAULT: '#0B0B0C', 12: '#121214', '1a': '#1A1A1D', 24: '#242427' },
+        // Theme-aware: 'ink' is the page surface and 'white' the main text colour.
+        // They swap in light mode (html.light), see src/styles/index.css.
+        ink: {
+          DEFAULT: 'rgb(var(--c-bg) / <alpha-value>)',
+          12: 'rgb(var(--c-bg-2) / <alpha-value>)',
+          '1a': 'rgb(var(--c-bg-3) / <alpha-value>)',
+          24: 'rgb(var(--c-bg-4) / <alpha-value>)',
+        },
+        white: 'rgb(var(--c-fg) / <alpha-value>)',
+        // Fixed colours that never swap: text on lime, text and scrims on photos.
+        night: '#0B0B0C',
+        snow: '#FFFFFF',
         grey: { '3a': '#3A3A3E', '6e': '#6E6E73', a1: '#A1A1A6' },
         paper: '#F4F4F1',
       },

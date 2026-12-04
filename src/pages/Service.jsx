@@ -49,11 +49,11 @@ export default function Service() {
           <motion.div initial={{ opacity: 0, y: 60, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.4, ease: EASE, delay: 0.5 }} className="glass p-2">
             <Media src={s.image} video={s.video} alt={s.title} eager width={1800} sizes="100vw" className="aspect-[16/10] rounded-[22px] md:aspect-[21/9]">
               <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
-                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-lime text-ink">
+                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-lime text-night">
                   <span className="absolute inset-0 animate-pulseRing rounded-full bg-lime/50" />
                   <Icon name={s.icon} className="relative h-5 w-5" />
                 </span>
-                <span className="font-mono text-[12px] uppercase tracking-[.12em] text-white/80">{s.title}</span>
+                <span className="font-mono text-[12px] uppercase tracking-[.12em] text-snow/85">{s.title}</span>
               </div>
             </Media>
           </motion.div>

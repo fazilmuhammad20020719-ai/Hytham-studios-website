@@ -29,7 +29,7 @@ export default function Media({ src, video, alt = '', className = '', imgClassNa
           className={`h-full w-full object-cover ${imgClassName}`}
         />
       )}
-      {grade && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/5 to-transparent" />}
+      {grade && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/60 via-night/5 to-transparent" />}
       {children}
     </div>
   );
