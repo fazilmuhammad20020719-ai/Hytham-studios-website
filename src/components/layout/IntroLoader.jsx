@@ -1,61 +1,43 @@
 /*
- * Preloader: only the Hytham Studios logo icon, rotating in the centre, until the site has loaded.
+ * Preloader controller. The loader itself (#boot) is in index.html, so the logo icon animation
+ * starts on the very first paint, before any JavaScript. It shows the icon only, with the brand
+ * logo animation: 8 strokes pop in while the burst turns 315°, then a soft shine (about 3.2 s).
  *
- * index.html paints an identical static copy (#boot) before any JavaScript runs. This component
- * takes over from it on mount (same position, same rotation phase, so there is no jump), waits for
- * the window `load` event (at least MIN_MS, at most MAX_MS), then the icon fades and the curtain lifts.
+ * This waits until the page has loaded AND the animation has finished (at most MAX_MS),
+ * then the icon fades and the curtain lifts. index.html skips #boot after the first visit in a
+ * browser session and for reduced-motion users, so then there is nothing to do here.
  */
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import Logo from '../ui/Logo';
-import { EASE } from '../../lib/motion';
+import { useEffect } from 'react';
 import { lockScroll } from '../../lib/lenis';
 
-const MIN_MS = 900; // never just flash
-const MAX_MS = 6000; // never block the page on a slow image
-export const SPIN_MS = 2400; // one full turn; keep in step with index.html
+const ANIM_MS = 3250; // length of the logo animation (shine ends at 2.35 s + 0.85 s)
+const MAX_MS = 7000; // never hold the page longer than this on a slow connection
+const OUT_MS = 1200; // icon fade + curtain lift
+
+let started = false; // StrictMode runs effects twice in development
 
 export default function IntroLoader() {
-  const [show, setShow] = useState(true);
-  // Same phase as the #boot copy: both are offset by the page clock.
-  const [delay] = useState(() => `-${Math.round(performance.now() % SPIN_MS)}ms`);
-
   useEffect(() => {
-    document.getElementById('boot')?.remove();
+    const boot = document.getElementById('boot');
+    if (!boot || started) return;
+    started = true;
     lockScroll(true);
+
     let done = false;
-    const finish = () => {
+    const lift = () => {
       if (done) return;
       done = true;
-      setShow(false);
+      boot.classList.add('out');
+      setTimeout(() => {
+        boot.remove();
+        lockScroll(false);
+      }, OUT_MS);
     };
-    const whenLoaded = () => setTimeout(finish, Math.max(0, MIN_MS - performance.now()));
+    const whenLoaded = () => setTimeout(lift, Math.max(0, ANIM_MS - performance.now()));
     if (document.readyState === 'complete') whenLoaded();
     else window.addEventListener('load', whenLoaded, { once: true });
-    const cap = setTimeout(finish, Math.max(0, MAX_MS - performance.now()));
-    return () => {
-      window.removeEventListener('load', whenLoaded);
-      clearTimeout(cap);
-    };
+    setTimeout(lift, Math.max(0, MAX_MS - performance.now()));
   }, []);
 
-  return (
-    <AnimatePresence onExitComplete={() => lockScroll(false)}>
-      {show && (
-        <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center bg-ink"
-          exit={{ clipPath: 'inset(0 0 100% 0)' }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-          role="status"
-          aria-label="Loading Hytham Studios"
-        >
-          <motion.div exit={{ opacity: 0, scale: 0.85 }} transition={{ duration: 0.45, ease: EASE }}>
-            <div className="loader-spin w-14 md:w-16" style={{ animationDelay: delay }}>
-              <Logo variant="symbol" className="w-full" />
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+  return null;
 }

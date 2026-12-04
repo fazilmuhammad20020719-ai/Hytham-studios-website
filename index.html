@@ -25,21 +25,33 @@
     </script>
   </head>
   <body class="bg-ink text-white">
-    <!-- Preloader painted before any JavaScript: the logo icon only, turning. IntroLoader.jsx takes over from it. -->
+    <!--
+      Preloader, painted before any JavaScript: the logo icon only, with the brand logo animation
+      (from logo-animated.svg: 8 strokes pop in while the burst turns 315°, then a soft shine; about 3.2 s).
+      Plays once per browser session. IntroLoader.jsx waits for the page to load, then lifts it.
+    -->
     <style>
       #boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0B0B0C;color:#fff}
       html.light #boot{background:#fff;color:#0B0B0C}
-      #boot svg{width:56px;height:56px;animation:boot-spin 2.4s linear infinite}
-      @media (min-width:768px){#boot svg{width:64px;height:64px}}
-      @media (prefers-reduced-motion:reduce){#boot svg{animation:none}}
-      @keyframes boot-spin{to{transform:rotate(360deg)}}
+      #boot .b-logo{width:clamp(88px,22vw,128px);height:auto;overflow:visible;-webkit-mask-image:linear-gradient(105deg,#000 42%,rgba(0,0,0,.22) 50%,#000 58%);mask-image:linear-gradient(105deg,#000 42%,rgba(0,0,0,.22) 50%,#000 58%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:0 0;mask-position:0 0;animation:b-shine .85s ease-in-out 2.35s both}
+      #boot .b-spin{transform-box:view-box;transform-origin:0 0;animation:b-spin 1.5s cubic-bezier(.42,0,.3,1) .05s both}
+      #boot .b-als{transform-box:fill-box;transform-origin:center;animation:b-pop .32s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.05s + var(--k) * .135s)}
+      #boot .b-wrap{transition:opacity .45s cubic-bezier(.19,1,.22,1),transform .45s cubic-bezier(.19,1,.22,1)}
+      #boot.out{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.19,1,.22,1) .25s}
+      #boot.out .b-wrap{opacity:0;transform:scale(.85)}
+      @keyframes b-pop{from{transform:scale(0)}}
+      @keyframes b-spin{from{transform:rotate(-315deg)}}
+      @keyframes b-shine{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
     </style>
     <div id="boot" role="status" aria-label="Loading Hytham Studios">
-      <svg viewBox="-390 -390 780 780" aria-hidden="true"><defs><path id="boot-arm" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></defs><g fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><use href="#boot-arm"/><use href="#boot-arm" transform="rotate(45)"/><use href="#boot-arm" transform="rotate(90)"/><use href="#boot-arm" transform="rotate(135)"/><use href="#boot-arm" transform="rotate(180)"/><use href="#boot-arm" transform="rotate(225)"/><use href="#boot-arm" transform="rotate(270)"/><use href="#boot-arm" transform="rotate(315)"/></g></svg>
+      <div class="b-wrap"><svg class="b-logo" viewBox="0 0 780 780" aria-hidden="true"><g transform="translate(390 390)"><g class="b-spin" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45)"><path class="b-als" style="--k:0" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(0)"><path class="b-als" style="--k:1" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(45)"><path class="b-als" style="--k:2" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(90)"><path class="b-als" style="--k:3" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(135)"><path class="b-als" style="--k:4" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(180)"><path class="b-als" style="--k:5" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(225)"><path class="b-als" style="--k:6" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g><g transform="rotate(270)"><path class="b-als" style="--k:7" d="M-80 -356 L-45 -240 C-36.5 -209 -24 -190 0 -190 C24 -190 36.5 -209 45 -240 L80 -356"/></g></g></g></svg></div>
     </div>
     <script>
-      // Start the turn at the page-clock phase, so the React loader can pick up at the same angle.
-      document.querySelector('#boot svg').style.animationDelay = '-' + Math.round(performance.now() % 2400) + 'ms';
+      // Once per browser session, and never for reduced-motion users (same rules as before).
+      try {
+        if (sessionStorage.getItem('hs-intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('boot').remove();
+        else sessionStorage.setItem('hs-intro-seen', '1');
+      } catch (e) {}
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
