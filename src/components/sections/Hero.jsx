@@ -41,7 +41,7 @@ export default function Hero({
           </span>
         </motion.div>
 
-        <h1 className="display mx-auto mt-7 max-w-5xl text-[48px] sm:text-[72px] lg:text-[104px]">
+        <h1 className="display mx-auto mt-7 max-w-5xl text-[40px] sm:text-[60px] lg:text-[84px]">
           {words.map((w, i) =>
             /^\s+$/.test(w) ? (
               w.includes('\n') ? <br key={i} className="hidden md:block" /> : ' '

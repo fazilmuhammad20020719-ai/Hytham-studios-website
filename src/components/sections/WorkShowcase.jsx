@@ -50,7 +50,7 @@ export function ProjectCard({ w, i = 0, className = '', tall = false }) {
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[.12em] text-snow/70">{w.client}</p>
-              <h3 className="mt-2 max-w-md font-display text-[26px] leading-[1.1] md:text-[32px]">{w.title}</h3>
+              <h3 className="mt-2 max-w-md font-display text-[22px] leading-[1.15] md:text-[26px]">{w.title}</h3>
             </div>
           </div>
         </Media>

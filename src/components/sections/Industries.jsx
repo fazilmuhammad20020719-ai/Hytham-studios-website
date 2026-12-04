@@ -58,7 +58,7 @@ function Card({ ind, i, n, progress }) {
         </div>
         <div className="flex flex-col justify-center p-6 md:p-10 lg:p-14">
           <span className="font-mono text-[12px] text-white/40">{String(i + 1).padStart(2, '0')} / {String(8).padStart(2, '0')}</span>
-          <h3 className="mt-4 font-display text-[36px] leading-[1.05] md:text-[48px]">{ind.title}</h3>
+          <h3 className="mt-4 font-display text-[30px] leading-[1.08] md:text-[40px]">{ind.title}</h3>
           <p className="mt-4 text-[15px] leading-relaxed text-white/65 md:text-base">{ind.text}</p>
           <ul className="mt-6 flex flex-wrap gap-2">{ind.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
           <div className="mt-8"><Button to={bookingHref()} variant="white" className="!py-3">Start a project</Button></div>

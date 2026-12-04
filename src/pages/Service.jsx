@@ -93,7 +93,7 @@ export default function Service() {
           <motion.div variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={VIEWPORT} className="mt-14 grid gap-5 md:grid-cols-3">
             {s.outcomes.map(([t, d], i) => (
               <motion.div key={t} variants={fadeUp} custom={i} className="glass p-8 md:p-10">
-                <span className="font-display text-[64px] leading-none text-lime">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-[52px] leading-none text-lime">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="h3 mt-8">{t}</h3>
                 <p className="mt-3 font-mono text-[13.5px] leading-[1.75] text-white/55">{d}</p>
               </motion.div>

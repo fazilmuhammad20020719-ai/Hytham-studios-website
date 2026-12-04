@@ -1,5 +1,5 @@
 /*
- * Headline with the brand pairing rule: Instrument Serif, ONE word italic + lime.
+ * Headline with the brand pairing rule: Inter (the logo font), ONE word in lime.
  * Write the word in *asterisks*:  <Title as="h2" text="Creative that *performs.*" />
  * Use "\n" for a forced line break on larger screens.
  */
@@ -10,7 +10,7 @@ export function renderAccent(text) {
   return text.split(/(\*[^*]+\*|\n)/g).map((part, i) => {
     if (part === '\n') return <br key={i} className="hidden md:block" />;
     if (part.startsWith('*') && part.endsWith('*'))
-      return <em key={i} className="font-display italic text-lime">{part.slice(1, -1)}</em>;
+      return <em key={i} className="not-italic text-lime">{part.slice(1, -1)}</em>;
     return part;
   });
 }

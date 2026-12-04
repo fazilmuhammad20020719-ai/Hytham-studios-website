@@ -1,7 +1,7 @@
 /*
  * The eight Hytham Studios divisions. Source: brand/bible-work/foundation.js (SERVICES).
  * Each entry powers a card on Home/Services and a full page at /services/:slug.
- * Title syntax: wrap ONE word in *asterisks* to set it italic + lime.
+ * Title syntax: wrap ONE word in *asterisks* to set it in lime.
  */
 export const SERVICES = [
   {

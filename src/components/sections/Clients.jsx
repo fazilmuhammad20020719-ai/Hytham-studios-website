@@ -9,7 +9,7 @@ export default function Clients({ title = 'Trusted by brands that want to be *se
   return (
     <section id="community" className="relative border-y border-white/10 bg-ink-12/60 py-14 md:py-16">
       <div className="container-x flex flex-col items-center justify-between gap-6 md:flex-row">
-        <Reveal><h2 className="text-center font-display text-[30px] leading-tight md:text-left md:text-[36px]">{renderAccent(title)}</h2></Reveal>
+        <Reveal><h2 className="text-center font-display text-[26px] leading-tight md:text-left md:text-[30px]">{renderAccent(title)}</h2></Reveal>
         <Reveal delay={0.1} className="glass-soft flex items-center gap-4 rounded-pill px-5 py-3">
           <span className="flex gap-0.5 text-lime">{Array.from({ length: 5 }, (_, i) => <Icon key={i} name="star" className="h-4 w-4" />)}</span>
           <span className="font-mono text-[12px] uppercase tracking-[.12em] text-white/70">5-star creative partner</span>

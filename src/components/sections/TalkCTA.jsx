@@ -10,7 +10,7 @@ export default function TalkCTA() {
       <div className="orb left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 !opacity-20" />
       <div className="container-x relative text-center">
         <Reveal><span className="eyebrow">No forms needed</span></Reveal>
-        <Title text="Skip the form, let’s *talk.*" className="display mt-5 text-[48px] sm:text-[72px] lg:text-[96px]" />
+        <Title text="Skip the form, let’s *talk.*" className="display mt-5 text-[40px] sm:text-[60px] lg:text-[76px]" />
         <Reveal delay={0.1}>
           <p className="lead mx-auto mt-6 max-w-xl">Send us a WhatsApp message with your idea and goals. A real person replies, usually within the hour.</p>
         </Reveal>

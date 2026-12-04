@@ -72,7 +72,7 @@ export default function Contact() {
               ) : (
                 <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -10 }} className="grid gap-6">
                   <div>
-                    <h2 className="font-display text-[36px] leading-tight md:text-[44px]">Tell us about your <em className="text-lime">project</em></h2>
+                    <h2 className="font-display text-[30px] leading-tight md:text-[36px]">Tell us about your <em className="text-lime">project</em></h2>
                     <p className="mt-2 font-mono text-[13px] text-white/50">Fields marked * are required.</p>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">

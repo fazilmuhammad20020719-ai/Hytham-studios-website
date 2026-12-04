@@ -30,7 +30,7 @@ export default function Insights() {
               <div className="flex flex-col justify-between gap-10 p-6 md:p-10">
                 <div>
                   <div className="flex items-center gap-3"><span className="chip !border-lime/40 !text-lime">Featured</span><span className="chip">{featured.category}</span></div>
-                  <h2 className="mt-6 font-display text-[34px] leading-[1.08] md:text-[46px]">{featured.title}</h2>
+                  <h2 className="mt-6 font-display text-[28px] leading-[1.12] md:text-[38px]">{featured.title}</h2>
                   <p className="mt-4 text-white/65">{featured.excerpt}</p>
                 </div>
                 <div className="flex items-center justify-between font-mono text-[12px] text-white/45">
@@ -76,7 +76,7 @@ export function PostCard({ p }) {
         <span className="absolute left-4 top-4 rounded-pill bg-night/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[.12em] text-snow/85 backdrop-blur-md">{p.category}</span>
       </Media>
       <div className="flex flex-1 flex-col p-5 pt-6">
-        <h3 className="font-display text-[26px] leading-[1.12]">{p.title}</h3>
+        <h3 className="font-display text-[22px] leading-[1.18]">{p.title}</h3>
         <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-white/60">{p.excerpt}</p>
         <p className="mt-6 flex items-center justify-between font-mono text-[12px] text-white/45">
           <span>{formatDate(p.date)} · {p.read}</span>

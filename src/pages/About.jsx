@@ -73,7 +73,7 @@ export default function About() {
             {PILLARS.map(([k, sub, text], i) => (
               <motion.div key={k} variants={fadeUp} custom={i} className={`glass flex flex-col p-8 md:p-10 ${i === 2 ? 'md:bg-lime/[.06]' : ''}`}>
                 <p className="eyebrow">{k} · {sub}</p>
-                <p className={`mt-8 font-display leading-[1.15] ${i === 2 ? 'text-[48px] md:text-[56px]' : 'text-[28px] md:text-[32px]'}`}>
+                <p className={`mt-8 font-display leading-[1.15] ${i === 2 ? 'text-[40px] md:text-[46px]' : 'text-[22px] md:text-[26px]'}`}>
                   {i === 2 ? <>Ideas. Made <em className="text-lime">Visible.</em></> : text}
                 </p>
               </motion.div>
@@ -89,7 +89,7 @@ export default function About() {
             {VALUES.map(([t, d], i) => (
               <Reveal key={t} className="group grid items-baseline gap-3 py-8 md:grid-cols-[120px_1fr_1.3fr] md:gap-10 md:py-10">
                 <span className="font-mono text-[12px] text-white/35">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-[44px] leading-none transition-colors duration-500 group-hover:text-lime md:text-[64px]">{t}</h3>
+                <h3 className="font-display text-[36px] leading-none transition-colors duration-500 group-hover:text-lime md:text-[52px]">{t}</h3>
                 <p className="font-mono text-[14px] leading-[1.8] text-white/60">{d}</p>
               </Reveal>
             ))}

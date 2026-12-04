@@ -34,7 +34,7 @@ export default function Testimonials() {
           {TESTIMONIALS.map((t, i) => (
             <figure key={i} className="glass flex w-[86vw] shrink-0 snap-start flex-col p-7 transition-transform duration-700 ease-expo hover:-translate-y-2 sm:w-[440px] md:p-9">
               <Icon name="spark" className="h-6 w-6 text-lime" />
-              <blockquote className="mt-6 flex-1 font-display text-[24px] leading-[1.25] md:text-[28px]">“{t.quote}”</blockquote>
+              <blockquote className="mt-6 flex-1 font-display text-[20px] leading-[1.35] md:text-[22px]">“{t.quote}”</blockquote>
               <figcaption className="mt-8 flex items-center gap-4 border-t border-white/10 pt-6">
                 <Media src={t.image} alt="" width={160} sizes="56px" className="h-14 w-14 shrink-0 rounded-full" grade={false} />
                 <div>

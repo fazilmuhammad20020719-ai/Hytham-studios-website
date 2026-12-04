@@ -3,7 +3,7 @@
 Marketing site for **Hytham Studios**, a creative marketing agency with eight divisions.
 React 18 + Vite 5 + Tailwind CSS 3 + React Router 6 + Framer Motion, with Lenis smooth scrolling on desktop.
 
-Brand: dark theme (60% Midnight Black `#0B0B0C`, 30% white, 10% Lime `#C6F432`), Instrument Serif headlines with one italic lime word, Inter for UI, JetBrains Mono for labels. The logo is only ever black or white.
+Brand: dark theme (60% Midnight Black `#0B0B0C`, 30% white, 10% Lime `#C6F432`), Inter for headlines (the logo wordmark font) with one lime word, Inter for UI, JetBrains Mono for labels. The logo is only ever black or white.
 
 **Light mode:** the sun/moon switch in the header toggles it; the choice is saved in `localStorage` (`hs-theme`) and applied before first paint. Theme colours are CSS variables in `src/styles/index.css` (`:root` = dark, `html.light` = light). In light mode lime is a fill only (buttons, a marker highlight behind the accent word), never text on white. Use `night`/`snow` for colours that must stay fixed (text on lime, labels on photos).
 
@@ -47,7 +47,7 @@ src/
   styles/        index.css (glass, beam, buttons, type)
 ```
 
-Headlines use `*asterisks*` around the one word that turns italic and lime, e.g. `title="Creative that drives *results.*"`.
+Headlines use `*asterisks*` around the one word that turns lime, e.g. `title="Creative that drives *results.*"`.
 
 ## Swapping placeholder images and adding video
 

@@ -12,7 +12,7 @@ export default function Numbers() {
         <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {NUMBERS.map((n, i) => (
             <Reveal key={n.label} delay={i * 0.1} className="px-0 py-6 sm:px-8 sm:py-0">
-              <Counter value={n.value} suffix={n.suffix} className="font-display text-[88px] leading-none md:text-[112px]" />
+              <Counter value={n.value} suffix={n.suffix} className="font-display text-[72px] leading-none md:text-[92px]" />
               <p className="mt-3 font-mono text-[12px] uppercase tracking-[.14em] text-white/55">{n.label}</p>
             </Reveal>
           ))}

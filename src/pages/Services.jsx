@@ -40,7 +40,7 @@ export default function Services() {
                       <span className="flex items-center gap-3 font-mono text-[12px] text-white/45"><span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-night"><Icon name={s.icon} className="h-4 w-4" /></span>{s.n} / 08</span>
                       <span className="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition-all duration-500 ease-expo group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-night"><Icon name="arrowUpRight" className="h-4 w-4" /></span>
                     </div>
-                    <h2 className="mt-6 font-display text-[36px] leading-[1.05] md:text-[52px]">{s.title}</h2>
+                    <h2 className="mt-6 font-display text-[30px] leading-[1.08] md:text-[42px]">{s.title}</h2>
                     <p className="mt-4 max-w-xl text-white/65">{s.summary}</p>
                   </div>
                   <ul className="flex flex-wrap gap-2">

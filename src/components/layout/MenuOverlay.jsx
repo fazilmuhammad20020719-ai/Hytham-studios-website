@@ -46,11 +46,11 @@ export default function MenuOverlay({ onClose }) {
                     end={l.to === '/'}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `group flex items-baseline gap-5 py-1 font-display text-[52px] leading-[1.05] transition-colors duration-300 sm:text-[72px] lg:text-[88px] ${isActive ? 'text-white' : 'text-white/45 hover:text-white'}`
+                      `group flex items-baseline gap-5 py-1 font-display text-[44px] leading-[1.08] transition-colors duration-300 sm:text-[60px] lg:text-[72px] ${isActive ? 'text-white' : 'text-white/45 hover:text-white'}`
                     }
                   >
                     <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="transition-transform duration-500 ease-expo group-hover:translate-x-3 group-hover:italic">{l.label}</span>
+                    <span className="transition-transform duration-500 ease-expo group-hover:translate-x-3">{l.label}</span>
                   </NavLink>
                 </motion.div>
               </li>

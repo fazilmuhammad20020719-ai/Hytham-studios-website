@@ -15,7 +15,7 @@ export default function FinalCTA({
           <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_100%,#000,transparent_70%)]" />
           <div className="relative">
             <Reveal><span className="eyebrow">Start a project</span></Reveal>
-            <Title text={title} className="display mx-auto mt-6 max-w-4xl text-[44px] sm:text-[64px] lg:text-[88px]" />
+            <Title text={title} className="display mx-auto mt-6 max-w-4xl text-[36px] sm:text-[52px] lg:text-[72px]" />
             <Reveal delay={0.1}><p className="lead mx-auto mt-6 max-w-2xl">{text}</p></Reveal>
             <Reveal delay={0.2} className="mt-10 flex flex-wrap justify-center gap-4">
               <Button to={bookingHref()}>Book a free intro call</Button>

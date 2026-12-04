@@ -44,7 +44,7 @@ export default function Project() {
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow">The challenge</p>
-            <p className="mt-6 font-display text-[30px] leading-[1.2] md:text-[40px]">{w.challenge}</p>
+            <p className="mt-6 font-display text-[24px] leading-[1.25] md:text-[32px]">{w.challenge}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="eyebrow">Our solution</p>
@@ -69,7 +69,7 @@ export default function Project() {
           <div className="mt-14 grid gap-10 text-center sm:grid-cols-3">
             {w.results.map(([n, l], i) => (
               <Reveal key={l} delay={i * 0.1}>
-                <p className="font-display text-[80px] leading-none text-lime md:text-[104px]">{n}</p>
+                <p className="font-display text-[64px] leading-none text-lime md:text-[84px]">{n}</p>
                 <p className="mt-3 font-mono text-[12px] uppercase tracking-[.14em] text-white/55">{l}</p>
               </Reveal>
             ))}
@@ -82,7 +82,7 @@ export default function Project() {
           <Link to={`/work/${next.slug}`} className="glass group grid items-center gap-2 overflow-hidden p-2 md:grid-cols-2">
             <div className="p-6 md:p-12">
               <p className="eyebrow">Next project</p>
-              <p className="mt-5 font-display text-[36px] leading-[1.05] md:text-[56px]">{next.title}</p>
+              <p className="mt-5 font-display text-[30px] leading-[1.08] md:text-[46px]">{next.title}</p>
               <span className="mt-8 inline-flex items-center gap-3 font-medium">
                 View project
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-lime text-night transition-transform duration-500 ease-expo group-hover:translate-x-2"><Icon name="arrow" className="h-4 w-4" /></span>

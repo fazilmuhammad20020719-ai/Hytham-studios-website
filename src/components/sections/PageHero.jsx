@@ -30,7 +30,7 @@ export default function PageHero({ eyebrow, title, lead, crumbs = [], children, 
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="eyebrow mt-8">{eyebrow}</motion.p>
         )}
         <motion.h1
-          className={`display mt-6 text-[48px] sm:text-[68px] lg:text-[96px] ${c ? 'mx-auto max-w-5xl' : 'max-w-5xl'}`}
+          className={`display mt-6 text-[40px] sm:text-[56px] lg:text-[76px] ${c ? 'mx-auto max-w-5xl' : 'max-w-5xl'}`}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}

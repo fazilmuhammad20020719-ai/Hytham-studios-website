@@ -47,7 +47,7 @@ export default function Post() {
             {p.body.map(([type, val], i) => (
               <Reveal key={i} y={20} amount={0.3}>
                 {type === 'p' && <p className="mb-6 text-[17.5px] leading-[1.85] text-white/75">{val}</p>}
-                {type === 'h' && <h2 className="mb-5 mt-12 font-display text-[34px] leading-tight md:text-[40px]">{val}</h2>}
+                {type === 'h' && <h2 className="mb-5 mt-12 font-display text-[28px] leading-tight md:text-[32px]">{val}</h2>}
                 {type === 'list' && (
                   <ul className="mb-8 space-y-3">
                     {val.map((li) => (
@@ -58,7 +58,7 @@ export default function Post() {
                   </ul>
                 )}
                 {type === 'quote' && (
-                  <blockquote className="glass my-10 p-8 font-display text-[28px] leading-[1.25] md:text-[34px]">
+                  <blockquote className="glass my-10 p-8 font-display text-[22px] leading-[1.35] md:text-[26px]">
                     <Icon name="spark" className="mb-4 h-6 w-6 text-lime" />“{val}”
                   </blockquote>
                 )}

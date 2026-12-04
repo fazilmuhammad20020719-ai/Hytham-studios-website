@@ -23,7 +23,7 @@ export default {
         paper: '#F4F4F1',
       },
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['"Inter Variable"', 'Inter', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         sans: ['"Inter Variable"', 'Inter', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

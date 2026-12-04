@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <Reveal className="mt-20 select-none md:mt-28" y={60}>
-          <p aria-hidden="true" className="whitespace-nowrap text-center font-display text-[10.8vw] leading-[.9] tracking-[-0.03em] text-white xl:text-[136px]">
+          <p aria-hidden="true" className="whitespace-nowrap text-center font-display text-[10.2vw] leading-[.95] tracking-[-0.055em] text-white xl:text-[146px]">
             Ideas, made <em className="text-lime">visible.</em>
           </p>
         </Reveal>
