@@ -21,7 +21,7 @@ function Office({ city, tz, note }) {
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-ink pt-20 md:pt-28">
+    <footer className="on-dark relative overflow-hidden border-t border-white/10 bg-ink pt-20 md:pt-28">
       <div className="orb -bottom-40 left-1/2 h-80 w-[40rem] -translate-x-1/2" />
       <div className="container-x relative">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">

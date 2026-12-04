@@ -187,5 +187,30 @@ html.light em.text-lime {
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 html.light .chip { background-color: rgba(11,11,12,.03); }
+
+/*
+ * Dark blocks inside light mode: light = 60% light, 30% dark, 10% lime.
+ * `.on-dark` resets the theme variables to the dark values for everything inside,
+ * so sections, the footer and feature cards stay black in light mode.
+ * In dark mode it changes nothing.
+ */
+html.light .on-dark {
+  --c-bg: 11 11 12;
+  --c-bg-2: 18 18 20;
+  --c-bg-3: 26 26 29;
+  --c-bg-4: 36 36 39;
+  --c-fg: 255 255 255;
+  --glass-fill: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025)), rgba(18,18,20,.55);
+  --glass-soft-fill: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  --glass-highlight: rgba(255,255,255,.22);
+  --grid-line: rgba(255,255,255,.04);
+  --beam-strength: 1;
+  color-scheme: dark;
+  color: rgb(var(--c-fg));
+}
+html.light .on-dark.glass { background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), #0B0B0C; }
+html.light .on-dark .text-lime { color: var(--lime); }
+html.light .on-dark em.text-lime { background-image: none; padding: 0; }
+html.light .on-dark .chip { background-color: rgba(255,255,255,.04); }
 html.light .orb { opacity: .25; }
 html.light select.input { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%230B0B0C" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') !important; }

@@ -8,7 +8,7 @@ export default function Results() {
   return (
     <section className="section">
       <div className="container-x">
-        <div className="glass overflow-hidden px-6 py-16 md:px-14 md:py-20">
+        <div className="on-dark glass overflow-hidden px-6 py-16 md:px-14 md:py-20">
           <div className="beam opacity-60" />
           <SectionHead
             className="relative"

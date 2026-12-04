@@ -10,7 +10,7 @@ import { WORK } from '../../data/work';
 /* Selected work: asymmetric bento of project cards. */
 export default function WorkShowcase({ items = WORK.slice(0, 5), head = true }) {
   return (
-    <section id="work" className="section">
+    <section id="work" className="on-dark section bg-ink">
       <div className="container-x">
         {head && (
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">

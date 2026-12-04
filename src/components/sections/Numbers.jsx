@@ -5,7 +5,7 @@ import { NUMBERS } from '../../data/content';
 
 export default function Numbers() {
   return (
-    <section className="relative overflow-hidden border-y border-white/10 bg-ink-12 py-24 md:py-28">
+    <section className="on-dark relative overflow-hidden border-y border-white/10 bg-ink-12 py-24 md:py-28">
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
       <div className="container-x relative grid items-end gap-12 lg:grid-cols-[1fr_2fr]">
         <Title text="Our numbers speak for *themselves*" className="h2 max-w-sm" />

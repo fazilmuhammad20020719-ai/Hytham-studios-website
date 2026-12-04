@@ -16,7 +16,7 @@ export default function Testimonials() {
     if (el) el.scrollBy({ left: dir * (el.firstElementChild?.offsetWidth ?? 400) * 1.05, behavior: 'smooth' });
   };
   return (
-    <section className="section overflow-hidden">
+    <section className="on-dark section overflow-hidden bg-ink">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <SectionHead align="left" eyebrow="Client words" title="What clients say about *working* with us" lead="Need more proof? We will happily connect you with the people we have worked with." />

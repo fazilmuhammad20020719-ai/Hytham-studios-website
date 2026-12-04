@@ -63,7 +63,7 @@ export default function Project() {
         </div>
       </section>
 
-      <section className="section border-y border-white/10 bg-ink-12">
+      <section className="on-dark section border-y border-white/10 bg-ink-12">
         <div className="container-x">
           <Title text="The *outcome*" className="h2 text-center" />
           <div className="mt-14 grid gap-10 text-center sm:grid-cols-3">

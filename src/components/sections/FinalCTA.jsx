@@ -10,7 +10,7 @@ export default function FinalCTA({
   return (
     <section className="section pt-8">
       <div className="container-x">
-        <div className="glass relative overflow-hidden px-6 py-20 text-center md:px-16 md:py-28">
+        <div className="on-dark glass relative overflow-hidden px-6 py-20 text-center md:px-16 md:py-28">
           <div className="beam" />
           <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_100%,#000,transparent_70%)]" />
           <div className="relative">
