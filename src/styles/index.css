@@ -215,3 +215,7 @@ html.light .on-dark em.text-lime { background-image: none; padding: 0; }
 html.light .on-dark .chip { background-color: rgba(255,255,255,.04); }
 html.light .orb { opacity: .25; }
 html.light select.input { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%230B0B0C" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') !important; }
+
+/* Preloader: the logo icon turning smoothly (same timing as #boot in index.html) */
+.loader-spin { animation: loader-spin 2.4s linear infinite; will-change: transform; }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
